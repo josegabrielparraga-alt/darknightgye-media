@@ -47,15 +47,17 @@ def photo(img, inner, credit="", idx=None, total=None, swipe=False, pos="center"
 <div class='content{" top" if top else ""}'>{inner}</div>
 <div class='credit'><span>{credit}</span>{sw}</div></div>"""
 
-def collage(cells, inner, credit="", swipe=False):
+def collage(cells, inner, credit="", swipe=False, cols=2, rows=2):
     cs = ""
     for c in cells:
         if c.get("img"):
-            cs += f"<div class='cell' style=\"background-image:url('{f(c['img'])}');background-position:{c.get('pos','center')}\"><div class='lbl'>{c.get('label','')}</div></div>"
+            span = f"grid-column:span {c['span']};" if c.get('span') else ""
+            lsz = f"font-size:{c['lsz']}px" if c.get('lsz') else ""
+            cs += f"<div class='cell' style=\"{span}background-image:url('{f(c['img'])}');background-position:{c.get('pos','center')}\"><div class='lbl' style='{lsz}'>{c.get('label','')}</div></div>"
         else:
             cs += f"<div class='cell txt'><span>{c['label']}</span></div>"
     sw = "<span class='sw'>DESLIZA →</span>" if swipe else "<span></span>"
-    return f"""<div class='s'><div class='grid'>{cs}</div><div class='shade' style='background:linear-gradient(180deg, rgba(7,9,10,.5) 0%, rgba(7,9,10,0) 12%, rgba(7,9,10,0) 48%, #07090a 64%)'></div><div class='brand'>@DARK<b>NIGHT</b>GYE</div>
+    return f"""<div class='s'><div class='grid' style='grid-template-columns:repeat({cols},1fr);grid-template-rows:{"1.25fr 1fr" if cols>2 else "1fr 1fr"}'>{cs}</div><div class='shade' style='background:linear-gradient(180deg, rgba(7,9,10,.5) 0%, rgba(7,9,10,0) 12%, rgba(7,9,10,0) 48%, #07090a 64%)'></div><div class='brand'>@DARK<b>NIGHT</b>GYE</div>
 <div class='content'>{inner}</div><div class='credit'><span>{credit}</span>{sw}</div></div>"""
 
 def render(posts, out):
